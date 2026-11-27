@@ -230,7 +230,7 @@ export default function DentalPMSIntegrations() {
                 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6"
                 data-testid="text-hero-headline"
               >
-                Automatically Link You <span className="text-primary">Dental PMS </span>{" "}
+                Automatically Link Your <span className="text-primary">Dental PMS </span>{" "}
                 With CRM and Marketing Services
               </h1>
               <p className="text-lg text-gray-600 mb-2 leading-relaxed">
