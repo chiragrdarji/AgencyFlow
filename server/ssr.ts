@@ -16,9 +16,13 @@ async function loadTemplate() {
     // In development, load from client/index.html
     // In production, load from dist/client/index.html
     const isDev = process.env.NODE_ENV === 'development';
+    const prodBundledPath = path.resolve(__dirname, '../client/index.html');
+    const prodRootPath = path.resolve(__dirname, '../dist/client/index.html');
     const templatePath = isDev
       ? path.resolve(__dirname, '../client/index.html')
-      : path.resolve(__dirname, '../dist/client/index.html');
+      : fs.existsSync(prodBundledPath)
+        ? prodBundledPath
+        : prodRootPath;
     
     template = fs.readFileSync(templatePath, 'utf-8');
   } catch (error) {
@@ -27,7 +31,12 @@ async function loadTemplate() {
   }
 }
 
-export async function renderPage(url: string): Promise<string> {
+export interface RenderedPage {
+  html: string;
+  statusCode: number;
+}
+
+export async function renderPage(url: string): Promise<RenderedPage> {
   if (!template) {
     await loadTemplate();
   }
@@ -37,10 +46,10 @@ export async function renderPage(url: string): Promise<string> {
   }
 
   try {
-    const { html: appHtml, helmet } = await renderApp({ url });
+    const { html: appHtml, helmet, statusCode } = await renderApp({ url });
 
     // Extract meta tags from helmet
-    let titleHtml = '<title>Smart Sync One</title>';
+    let titleHtml = '<title>SmartSync.One</title>';
     let metaHtml = '';
 
     if (helmet) {
@@ -51,7 +60,8 @@ export async function renderPage(url: string): Promise<string> {
           if (titleComponents && titleComponents.length > 0) {
             const firstComponent = titleComponents[0];
             if (firstComponent && firstComponent.props && firstComponent.props.children) {
-              const titleText = firstComponent.props.children;
+              const children = firstComponent.props.children;
+              const titleText = Array.isArray(children) ? children.join('') : String(children);
               titleHtml = `<title>${titleText}</title>`;
               console.log('✓ Title:', titleText);
             }
@@ -118,7 +128,10 @@ export async function renderPage(url: string): Promise<string> {
     // Log FOUC prevention
     console.log('✓ CSS will be injected by Vite during transformIndexHtml');
 
-    return finalHtml;
+    return {
+      html: finalHtml,
+      statusCode,
+    };
   } catch (error) {
     console.error('SSR Error:', error);
     throw error;

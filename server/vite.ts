@@ -47,7 +47,7 @@ export async function setupVite(app: Express, server: Server) {
 
     try {
       // Use SSR to render the page
-      let html = await renderPage(url);
+      const { html: rawHtml, statusCode } = await renderPage(url);
       
       // Transform the HTML through Vite to inject CSS, HMR client, etc.
       const clientTemplate = path.resolve(
@@ -62,9 +62,9 @@ export async function setupVite(app: Express, server: Server) {
       
       // Transform through Vite which will inject CSS, HMR, and preload assets
       // This needs the original template with the link/script tags for Vite to process
-      html = await vite.transformIndexHtml(url, html);
+      const html = await vite.transformIndexHtml(url, rawHtml);
       
-      res.status(200).set({ "Content-Type": "text/html" }).end(html);
+      res.status(statusCode).set({ "Content-Type": "text/html" }).end(html);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -73,7 +73,9 @@ export async function setupVite(app: Express, server: Server) {
 }
 
 export function serveStatic(app: Express) {
-  const distPath = path.resolve(import.meta.dirname, "public");
+  const clientDistPath = path.resolve(import.meta.dirname, "..", "client");
+  const publicDistPath = path.resolve(import.meta.dirname, "public");
+  const distPath = fs.existsSync(clientDistPath) ? clientDistPath : publicDistPath;
 
   if (!fs.existsSync(distPath)) {
     throw new Error(
@@ -81,10 +83,5 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
-
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
-  });
+  app.use(express.static(distPath, { index: false }));
 }

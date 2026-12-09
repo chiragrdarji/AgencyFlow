@@ -15,6 +15,15 @@ export default function ScheduleaCall() {
       <SEO {...metaTags} />
       <SchemaMarkup schema={breadcrumbSchema} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 md:pb-10 py-10 md:py-0">
+        <h1 className="text-3xl md:text-3xl font-bold mb-4 text-center mt-8">
+          Schedule a Demo with <span className="text-primary"> SmartSync.One</span>
+        </h1>
+        <p className="text-center max-w-3xl mx-auto text-lg mt-4 ">
+          Book a demo with SmartSync.One to explore how our platform connects
+          practice management systems with GoHighLevel, HubSpot, and Salesforce,
+          synchronizing patient records, appointments, treatments, and payments.
+        </p>
+
         <iframe
           src="https://api.leadconnectorhq.com/widget/booking/Ff8QEqSOqwBCb7JckznJ"
           style={{

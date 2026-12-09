@@ -66,17 +66,16 @@ app.use((req, res, next) => {
   if (app.get("env") === "development") {
     await setupVite(app, server);
   } else {
+    serveStatic(app);
     // SSR middleware - only in production
     app.get("*", async (req: Request, res: Response, next: NextFunction) => {
       try {
-        const html = await renderPage(req.originalUrl);
-        res.set("Content-Type", "text/html");
-        res.send(html);
+        const { html, statusCode } = await renderPage(req.originalUrl);
+        res.status(statusCode).set("Content-Type", "text/html").send(html);
       } catch (err) {
         next(err);
       }
     });
-    serveStatic(app);
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT

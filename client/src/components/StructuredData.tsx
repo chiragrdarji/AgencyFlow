@@ -17,6 +17,11 @@ export default function StructuredData({ type, data = {} }: StructuredDataProps)
           "url": "https://smartsync.one/",
           "logo": "https://smartsync.one/img/sso_logo.svg",
           "description": "Seamless data sync between dental practice management systems and GoHighLevel, HubSpot, and Salesforce CRM for marketing agencies and dental practices.",
+          "founder": {
+            "@type": "Person",
+            "name": "Chirag Darji",
+            "sameAs": "https://www.linkedin.com/in/chiragrdarji/"
+          },
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "30 N Gould St.",
@@ -33,7 +38,11 @@ export default function StructuredData({ type, data = {} }: StructuredDataProps)
             "availableLanguage": "English"
           },
           "sameAs": [
-            "https://www.linkedin.com/company/smart-sync-one/"
+            "https://www.linkedin.com/company/smart-sync-one/",
+            "https://www.facebook.com/people/SmartSyncOne/61590375405683/",
+            "https://www.instagram.com/smartsync.one/",
+            "https://www.youtube.com/@SmartSync-One",
+            "https://www.trustpilot.com/review/smartsync.one"
           ]
         };
 
@@ -47,6 +56,11 @@ export default function StructuredData({ type, data = {} }: StructuredDataProps)
             "Automatically sync patients, providers, appointments, treatments, and payments between 40+ supported practice management systems—including Open Dental, Dentrix 7/8, Dentrix Ascend, Dentrix Enterprise, Eaglesoft, Curve Dental, Denticon, eClinicalWorks, Dolphin, OrthoTrac, PracticeWorks, ABELDent, DSN Dental, DSN Perio, SOE, SoftDent, Tracker, WinOMS, ClearDent, Dentally, DentalVision, EndoVision, PerioVision, Mogo, Officemate, CareStack, Sensei Cloud, Dental4Windows, D4Web, ChiroTouch, Jane App, CornerStone, IntraVet, AviMark, ClientTrax, DVMAX, ImproMed, DEXIS, OneView Imaging, CliniView, Planmeca Romexis, Carestream CS Imaging, SIDEXIS 4, and XDR Imaging—and GoHighLevel, HubSpot, or Salesforce CRM.",
           url: baseUrl,
           operatingSystem: "Web-based",
+          "sameAs": [
+            "https://www.g2.com/products/smart-sync-one/reviews",
+            "https://marketplace.gohighlevel.com/integration/6836bcb8eb1ce7acf9241b8b",
+            "https://marketplace.gohighlevel.com/integration/67972665fc19f6448bf732af"
+          ],
           offers: {
             "@type": "Offer",
             price: "Contact for pricing",

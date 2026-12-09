@@ -112,21 +112,21 @@ export const getArticleSchema = (data: {
     ...(data.dateModified && { dateModified: data.dateModified }),
     author: isPerson
       ? {
-          '@type': 'Person',
-          name: data.author || 'SmartSync Integration Team',
-          worksFor: {
-            '@type': 'Organization',
-            '@id': 'https://smartsync.one/#organization',
-            name: 'SmartSync.One',
-            url: 'https://smartsync.one/',
-          },
-        }
-      : {
+        '@type': 'Person',
+        name: data.author || 'SmartSync.One Integration Team',
+        worksFor: {
           '@type': 'Organization',
           '@id': 'https://smartsync.one/#organization',
           name: 'SmartSync.One',
           url: 'https://smartsync.one/',
         },
+      }
+      : {
+        '@type': 'Organization',
+        '@id': 'https://smartsync.one/#organization',
+        name: 'SmartSync.One',
+        url: 'https://smartsync.one/',
+      },
     publisher: {
       '@type': 'Organization',
       '@id': 'https://smartsync.one/#organization',
@@ -169,6 +169,15 @@ export const getOrganizationSchema = () => {
       email: 'support@smartsync.one',
       availableLanguage: 'English',
     },
-    sameAs: ['https://www.linkedin.com/company/smart-sync-one/'],
+    sameAs: [
+      'https://www.linkedin.com/company/smart-sync-one/',
+      'https://www.facebook.com/people/SmartSyncOne/61590375405683/',
+      'https://www.instagram.com/smartsync.one/',
+      'https://www.youtube.com/@SmartSync-One',
+      'https://www.g2.com/products/smart-sync-one/reviews',
+      'https://www.trustpilot.com/review/smartsync.one',
+      'https://marketplace.gohighlevel.com/integration/6836bcb8eb1ce7acf9241b8b',
+      'https://marketplace.gohighlevel.com/integration/67972665fc19f6448bf732af',
+    ],
   };
 };
