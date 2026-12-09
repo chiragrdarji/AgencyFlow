@@ -186,7 +186,7 @@ export default function DentrixCRMIntegration() {
                 data-testid="text-hero-headline"
               >
                 <span className="text-primary">Dentrix CRM Integration </span>{" "}
-                Designed For Dental Marketing Agencies And Growing Practices
+                Designed For Dental Marketing Agencies And Growing Practices
               </h1>
               <p
                 className="text-lg text-gray-600 mb-2 leading-relaxed"
